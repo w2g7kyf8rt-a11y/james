@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김장원 프로 명함 · XD NODE</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@page{size:90mm 50mm;margin:0}
+:root{--lime:#99ff00;--w:#f8f8f6;--g:#a2a2a2}
+*{box-sizing:border-box;margin:0}
+html,body{background:#2a2a2a}
+body{font-family:'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;word-break:keep-all;display:grid;gap:10mm;justify-content:center;padding:10mm}
+.c{width:90mm;height:50mm;container-type:inline-size;position:relative;overflow:hidden;border-radius:3mm}
+@media print{html,body{background:none}body{display:block;padding:0}.c{border-radius:0;break-after:page}}
+.fr{background:radial-gradient(75% 95% at 0% 0%,rgba(153,255,0,.20),transparent 62%),radial-gradient(60% 80% at 100% 100%,rgba(64,180,255,.10),transparent 70%),linear-gradient(155deg,#1b1b1b,#080808 62%);padding:7.4cqw 7.8cqw;display:flex;flex-direction:column;color:var(--w)}
+.lg{display:flex;align-items:center;gap:1.6cqw;--lh:5.2cqw}
+.lg .ic{width:calc(var(--lh)*.937);height:var(--lh);background:url(img/logo_web.png) no-repeat 0 0/calc(var(--lh)*4.726) var(--lh)}
+.lg .wm{width:calc(var(--lh)*3.573);height:var(--lh);background:url(img/logo_web.png) no-repeat calc(var(--lh)*-1.153) 0/calc(var(--lh)*4.726) var(--lh);filter:brightness(0) invert(1)}
+.nm{margin-top:auto;font-size:7.8cqw;font-weight:800;letter-spacing:-.04em;line-height:1}
+.nm small{font-size:.42em;font-weight:600;color:var(--lime);letter-spacing:-.01em;margin-left:2.2cqw}
+.ti{font-size:3cqw;color:var(--g);font-weight:500;margin-top:1.8cqw}
+.ln{height:.5mm;width:10cqw;background:var(--lime);margin:3.4cqw 0 2.8cqw}
+.ct{display:grid;grid-template-columns:auto 1fr;column-gap:2.6cqw;row-gap:.9cqw;font-size:2.6cqw;font-weight:500;color:#dcdcdc;font-variant-numeric:tabular-nums}
+.ct i{font-style:normal;color:var(--lime);font-weight:700}
+.bk{background:radial-gradient(70% 90% at 100% 0%,#c8ff6b,transparent 60%),var(--lime);color:#080808;display:grid;grid-template-columns:40cqw 1fr;align-items:center;gap:6cqw;padding:6.5cqw 7cqw}
+.qrb{aspect-ratio:1;background:#fff;border-radius:3.2cqw;padding:2.6cqw}
+.qrb svg{display:block;width:100%;height:100%}
+h4{font-size:6.4cqw;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.bk p{font-size:2.9cqw;font-weight:600;margin-top:2.6cqw;color:#1d2a00;line-height:1.45}
+.u{display:inline-block;margin-top:3.6cqw;font-size:2.4cqw;font-weight:700;background:#080808;color:var(--lime);padding:1.2cqw 2.2cqw;border-radius:1.6cqw}
+body.qronly{background:#fff;padding:0;display:block}
+body.qronly .c{display:none}
+#qr1{display:none}
+body.qronly #qr1{display:block;width:1200px;height:1200px;padding:60px;background:#fff}
+#qr1 svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="c fr">
+  <div class="lg"><span class="ic"></span><span class="wm"></span></div>
+  <div class="nm">김장원 프로<small>James Kim</small></div>
+  <div class="ti">AI Hardware &amp; Infra Sales · (주)엑스디노드 AI사업부</div>
+  <div class="ln"></div>
+  <div class="ct"><i>M</i><span>+82 10-4470-0076</span><i>E</i><span>owwon@xdnode.co.kr</span><i>W</i><span>xdnode.co.kr</span></div>
+</div>
+<div class="c bk">
+  <div class="qrb" data-qr></div>
+  <div><h4>Scan to<br>meet James.</h4><p>GPU 서버 · 워크스테이션 · DGX<br>취급 제품과 구성 사례, 바로 문의까지.</p><span class="u" data-url-short></span></div>
+</div>
+<div id="qr1" data-qr></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const SITE='https://w2g7kyf8rt-a11y.github.io/james/';
+if(new URLSearchParams(location.search).has('qr'))document.body.classList.add('qronly');
+document.querySelectorAll('[data-url-short]').forEach(e=>e.textContent=SITE.replace(/^https:\/\//,'').replace(/\/$/,''));
+const qrSvg=(text,fg,eye)=>{const q=qrcode(0,'H');q.addData(text);q.make();const n=q.getModuleCount(),m=2,S=n+m*2;
+ const inEye=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);let d='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(!q.isDark(r,c)||inEye(r,c))continue;
+  if(Math.abs(r-n/2+.5)<n*.13&&Math.abs(c-n/2+.5)<n*.13)continue;d+=`<circle cx="${c+m+.5}" cy="${r+m+.5}" r=".48"/>`}
+ const eyeAt=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="1.9" fill="none" stroke="${eye}" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".9" fill="${eye}"/>`;
+ const lg=n*.2,lx=(S-lg)/2;
+ return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg"><g fill="${fg}">${d}</g>${eyeAt(m,m)}${eyeAt(m+n-7,m)}${eyeAt(m,m+n-7)}<rect x="${lx-.6}" y="${lx-.6}" width="${lg+1.2}" height="${lg+1.2}" rx="1.6" fill="#080808"/><image href="img/logo_mark.png" x="${lx+lg*.16}" y="${lx+lg*.12}" width="${lg*.68}" height="${lg*.76}"/></svg>`};
+document.querySelectorAll('[data-qr]').forEach(el=>el.innerHTML=qrSvg(SITE,'#080808','#2f6b00'));
+</script>
+</body>
+</html>
