@@ -251,6 +251,8 @@ footer b{color:var(--ink);font-weight:700}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:none;height:48px;padding:0 18px;border-radius:999px;box-shadow:0 12px 30px -8px rgba(11,14,20,.5)}
 @media(max-width:860px){.fab{display:inline-flex}}
 
+@media(max-width:560px){#hero{padding-top:80px}.hero{gap:18px}.hero h1{font-size:36px}.hero .chips{display:none}.hero .acts{margin-top:16px}.frame{aspect-ratio:16/9;border-radius:18px}.hstat div{padding:10px 12px}.me .chips{display:none}.me .q{font-size:14px}.hd{margin-bottom:12px}}
+#pmore{display:none;margin:12px auto 0}#pmore.on{display:flex}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -309,7 +311,7 @@ footer b{color:var(--ink);font-weight:700}
       <div class="seg glass" role="group" aria-label="제품 분류" id="tabs"></div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty">찾는 제품이 없나요? 아래 문의로 남겨 주시면 구해 드립니다.</p>
+    <button class="btn gh" type="button" id="pmore"></button><p class="empty" id="empty">찾는 제품이 없나요? 아래 문의로 남겨 주시면 구해 드립니다.</p>
     <div class="mq" aria-hidden="true"><div class="row" id="mq"></div></div>
   </div>
 </section>
@@ -452,13 +454,13 @@ const P=[
 ];
 const norm=s=>s.toLowerCase().replace(/[\s\-·×,]/g,'');
 P.forEach(p=>p.s=norm([p.n,p.k,p.d,...p.ch,CATS.find(c=>c[0]===p.c)[1]].join(' ')));
-let cat='all',qv='';
+let cat='all',qv='',pall=false;const mob=matchMedia('(max-width:640px)');
 const tabs=$('tabs'),grid=$('grid');
 tabs.innerHTML=CATS.map(([id,t])=>`<button type="button" data-c="${id}" aria-pressed="${id==='all'}">${t}<span>${id==='all'?P.length:P.filter(p=>p.c===id).length}</span></button>`).join('');
 const card=(p,i)=>{const im=p.bg?`<div class="im bg" style="background-image:url(${p.bg})"></div>`:`<div class="im ${p.ph?'ph':''} ${p.crop?'crop':''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div>`;
  return `<article class="pc glass glow" style="--vt:pc${i}" tabindex="0" data-name="${esc(p.n)}">${im}<p class="k">${esc(p.k)}</p><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="ch">${p.ch.map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="ask" type="button">문의하기 →</button></article>`};
-const render=()=>{const t=norm(qv);const L=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p.c===cat)&&(!t||p.s.includes(t)));grid.innerHTML=L.map(([p,i])=>card(p,i)).join('');$('empty').style.display=L.length?'none':'block'};
-render();
+const render=()=>{const t=norm(qv);const L=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p.c===cat)&&(!t||p.s.includes(t)));const fold=mob.matches&&!pall&&cat==='all'&&!t&&L.length>8;grid.innerHTML=(fold?L.slice(0,8):L).map(([p,i])=>card(p,i)).join('');$('pmore').classList.toggle('on',fold);$('pmore').textContent=`제품 ${L.length-8}개 더 보기`;$('empty').style.display=L.length?'none':'block'};
+render();$('pmore').addEventListener('click',()=>{pall=true;render()});mob.addEventListener('change',render);
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cat)return;cat=b.dataset.c;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vt(render)});
 let qt;$('q').addEventListener('input',e=>{qv=e.target.value;clearTimeout(qt);qt=setTimeout(render,90)});
 const V=['NVIDIA','MSI','GIGABYTE','Advantech','Dell','ASUS','Supermicro','HPE','ASRock Rack','H3C'];
