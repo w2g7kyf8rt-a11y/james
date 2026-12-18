@@ -248,3 +248,9 @@ footer b{color:var(--ink);font-weight:700}
 @media(max-width:560px){#hero{padding-top:80px}.hero{gap:18px}.hero h1{font-size:36px}.hero .chips{display:none}.hero .acts{margin-top:16px}.frame{aspect-ratio:16/9;border-radius:18px}.hstat div{padding:10px 12px}.me .chips{display:none}.me .q{font-size:14px}.hd{margin-bottom:12px}}
 #pmore{display:none;margin:12px auto 0}#pmore.on{display:flex}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 2026-12-18 보완 */
+.mono>div{width:100%}
+.btn{white-space:nowrap}
+.pc h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){.pc p.k+h3{-webkit-line-clamp:3}}

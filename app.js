@@ -99,7 +99,7 @@ const drawTabs=()=>{tabs.innerHTML=T.cats.filter(([id])=>id!=='stock'||P.some(p=
 const card=(p,i)=>{const nm=LANG==='en'&&p.nameEn?p.nameEn:p.name,d=p[LANG]||p.ko,ty=T.types[p.type]||'';
  const st=p.stock==='in'?`<span class="st">${T.inStock}</span>`:`<span class="st q">${T.ask}</span>`;
  return `<article class="pc glass glow" style="--vt:pc${i}" tabindex="0" data-name="${esc(nm)}"><div class="im ${p.fit==='contain'?'ct':''}">${st}<img src="${B}${esc(p.img)}" alt="${esc(nm)}" loading="lazy" decoding="async"></div><p class="k">${esc(p.brand)}${ty?' · '+esc(ty):''}</p><h3>${esc(nm)}</h3><p>${esc(d)}</p><div class="ch">${(p.chips||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="ask" type="button">${T.askBtn}</button></article>`};
-const render=()=>{const t=norm(qv);const L=P.map((p,i)=>[p,i]).filter(([p])=>inCat(p,cat)&&(!t||p.s.includes(t)));const lim=mob.matches?8:15;const fold=!pall&&cat==='all'&&!t&&L.length>lim+2;
+const render=()=>{const t=norm(qv);const L=P.map((p,i)=>[p,i]).filter(([p])=>inCat(p,cat)&&(!t||p.s.includes(t)));const lim=mob.matches?6:16;const fold=!pall&&cat==='all'&&!t&&L.length>lim+2;
  grid.innerHTML=(fold?L.slice(0,lim):L).map(([p,i])=>card(p,i)).join('');$('pmore').classList.toggle('on',fold);$('pmore').textContent=T.more(L.length-lim);$('empty').style.display=L.length?'none':'block'};
 fetch(B+'products.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
  P=j.items||[];P.forEach(p=>p.s=norm([p.name,p.nameEn||'',p.brand,p.ko,p.en,T.types[p.type]||'',...(p.chips||[]),...(p.kw||[])].join(' ')));
