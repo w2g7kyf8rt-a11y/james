@@ -1,13 +1,13 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Kim;Jangwon;;;
-FN:김장원 (James Kim)
+N:김;장원;;;
+FN:김장원 프로 (James Kim)
 ORG:(주)엑스디노드 XD NODE;AI사업부
 TITLE:AI Hardware & Infra Sales
-TEL;TYPE=CELL:+82-10-4470-0076
-TEL;TYPE=WORK:+82-2-6671-9000
+TEL;TYPE=CELL:010-5802-0805
+TEL;TYPE=WORK:02-6671-9000
 EMAIL;TYPE=WORK:owwon@xdnode.co.kr
 URL:https://w2g7kyf8rt-a11y.github.io/james/
 ADR;TYPE=WORK:;;아차산로17길 49 생각공장데시앙플렉스 1221~1224호;성동구;서울특별시;;대한민국
-NOTE:GPU 서버 · 워크스테이션 · NVIDIA DGX · WhatsApp 24/7
+NOTE:GPU 서버 · 워크스테이션 · NVIDIA DGX
 END:VCARD

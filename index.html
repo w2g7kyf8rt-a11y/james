@@ -1,260 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XD NODE AI 인프라</title>
+<title>XD NODE AI 인프라 · 김장원 프로</title>
 <meta name="description" content="GPU 서버·워크스테이션·NVIDIA DGX, 구성 검토부터 납품·사후 지원까지. XD NODE 김장원 프로(James).">
-<meta property="og:title" content="XD NODE AI 인프라 · James">
+<meta property="og:title" content="XD NODE AI 인프라 · 김장원 프로">
 <meta property="og:description" content="GPU 서버·워크스테이션·NVIDIA DGX, 구성 검토부터 납품·사후 지원까지.">
 <meta name="theme-color" content="#eef2f8">
-<meta name="claude:search" content="엑스디노드(XD NODE) 김장원 프로(James)의 GPU·AI 인프라 소개 사이트. 흰색 글로시 대시보드 톤, 제품 검색, 실제 견적 구성 사례, QR 명함, 문의 양식.">
+<link rel="alternate" hreflang="ko" href="https://w2g7kyf8rt-a11y.github.io/james/">
+<link rel="alternate" hreflang="en" href="https://w2g7kyf8rt-a11y.github.io/james/en/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>
-:root{color-scheme:light;--bg:#eef2f8;--ink:#0b0e14;--mute:#5b6474;--mute2:#8a93a3;--line:rgba(12,18,30,.08);--lime:#99ff00;--g:#3f7d00;--g2:#4fa62a;--blue:#0a84ff;--edge:rgba(255,255,255,.9);--hi:rgba(255,255,255,.98);--shadow:0 1px 1px rgba(20,40,80,.04),0 18px 40px -10px rgba(30,50,90,.18);--ease:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,p{margin:0}
-h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.08}
-.w{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
-.grad{background:linear-gradient(100deg,#2f6b00,#4fa62a 45%,#12b5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);font-size:clamp(15px,1.4vw,18px);line-height:1.55;font-weight:500}
-.eye{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--g);margin-bottom:10px}
-.eye i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(153,255,0,.25)}
-
-/* aurora */
-.aur{position:fixed;inset:-10vmax;z-index:-1;overflow:hidden;pointer-events:none}
-.aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 40s ease-in-out infinite alternate}
-.aur i:nth-child(1){left:-8%;top:-12%;background:radial-gradient(circle,#8fd0ff,transparent 66%)}
-.aur i:nth-child(2){right:-10%;top:-6%;background:radial-gradient(circle,#b9f5d4,transparent 66%);animation-duration:48s;animation-delay:-12s}
-.aur i:nth-child(3){left:28%;top:36%;background:radial-gradient(circle,#e9f9a8,transparent 66%);animation-duration:54s;animation-delay:-20s}
-.aur i:nth-child(4){right:-14%;bottom:-20%;background:radial-gradient(circle,#d9c8ff,transparent 66%);animation-duration:46s;animation-delay:-6s}
-@keyframes drift{50%{transform:translate(6vmax,4vmax) scale(1.1)}100%{transform:translate(-5vmax,6vmax) scale(.95)}}
-
-/* glass */
-.glass{position:relative;isolation:isolate;background:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 48%,rgba(255,255,255,.48));backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-radius:22px;box-shadow:inset 0 1px 0 var(--hi),inset 1px 0 0 rgba(255,255,255,.5),var(--shadow)}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--edge),rgba(255,255,255,.25) 40%,rgba(255,255,255,.12) 60%,var(--edge));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
-.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.7),transparent 45%);opacity:0;transition:opacity .35s;z-index:-1}
-.glow:hover::after{opacity:1}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s var(--ease),box-shadow .2s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(11,14,20,.45)}
-.btn.big{height:48px;padding:0 20px;border-radius:14px;font-size:15px}
-.btn.lm{background:var(--lime);color:#0b0e14}
-.btn.lm:hover{box-shadow:0 10px 26px -8px rgba(110,190,0,.6)}
-.btn.gh{background:rgba(255,255,255,.7);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.btn svg{width:18px;height:18px;flex:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-
-/* nav */
-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 20px));height:54px;border-radius:18px!important;display:flex;align-items:center;gap:22px;padding:0 8px 0 16px}
-.logo{display:flex;align-items:center;gap:7px;--lh:20px}
-.logo .ic{width:calc(var(--lh)*.937);height:var(--lh);background:url(img/logo_web.png) no-repeat 0 0/calc(var(--lh)*4.726) var(--lh)}
-.logo .wm{width:calc(var(--lh)*3.573);height:var(--lh);background:url(img/logo_web.png) no-repeat calc(var(--lh)*-1.153) 0/calc(var(--lh)*4.726) var(--lh);filter:brightness(0)}
-nav .lk{display:flex;gap:20px;margin-left:auto;font-size:13.5px;font-weight:600;color:var(--mute)}
-nav .lk a{padding:14px 0;transition:color .2s}
-nav .lk a:hover{color:var(--ink)}
-@media(max-width:860px){nav .lk{display:none}nav .btn{margin-left:auto}}
-
-section{padding-block:clamp(44px,7vw,96px)}
-.hd{display:flex;align-items:end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,28px)}
-.hd h2{font-size:clamp(28px,4.2vw,52px)}
-.hd .sub{max-width:34em}
-@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
-@keyframes rise{from{transform:translateY(28px) scale(.985)}to{transform:none}}
-
-/* hero */
-#hero{padding-top:clamp(92px,12vw,140px);padding-bottom:clamp(36px,5vw,64px)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-@media(max-width:900px){.hero{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(38px,6.4vw,82px)}
-.hero .sub{margin-top:16px;max-width:30em}
-.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.chips span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px var(--line);color:#2a3140}
-.stage3{perspective:1600px}
-.frame{border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#0b0e14;box-shadow:0 40px 80px -24px rgba(20,40,80,.45),0 0 0 1px rgba(255,255,255,.7);transform-origin:50% 100%;animation:lid 1.6s .2s var(--ease) both}
-@keyframes lid{from{transform:rotateX(62deg) scale(.92);filter:brightness(.4)}to{transform:none;filter:none}}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.hstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.hstat div{padding:12px 14px;border-radius:16px}
-.hstat b{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-.hstat span{font-size:12px;color:var(--mute);font-weight:600}
-
-/* james */
-.me{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(18px,2.6vw,30px);border-radius:28px!important}
-@media(max-width:900px){.me{grid-template-columns:96px minmax(0,1fr)}.me .acts2{grid-column:1/-1}}
-.mono{aspect-ratio:1;border-radius:24px;background:radial-gradient(70% 60% at 30% 20%,rgba(153,255,0,.35),transparent 70%),radial-gradient(60% 60% at 80% 90%,rgba(10,132,255,.25),transparent 70%),#0b0e14;display:grid;place-items:center;text-align:center;color:#fff;position:relative;overflow:hidden}
-.mono .ic{display:block;width:46%;aspect-ratio:.937;margin:0 auto 8%;background:url(img/logo_mark.png) no-repeat center/contain;filter:drop-shadow(0 0 18px rgba(153,255,0,.55))}
-.mono b{display:block;font-size:clamp(18px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.mono::after{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from var(--a,0deg),transparent 0 60%,rgba(153,255,0,.9) 75%,transparent 90%);animation:spin 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px}
-@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
-@media(max-width:900px){.mono b{display:none}.mono .ic{margin:0 auto;width:52%}}
-.me h2{font-size:clamp(24px,3vw,38px)}
-.me h2 small{font-size:.46em;color:var(--mute);font-weight:600;margin-left:8px;letter-spacing:-.01em}
-.me .q{font-size:clamp(14.5px,1.4vw,17px);font-weight:600;color:#2a3140;margin-top:8px;line-height:1.5}
-.me .q b{color:var(--g)}
-.me .chips{margin-top:12px}
-.acts2{display:flex;flex-direction:column;gap:8px}
-@media(max-width:900px){.acts2{flex-direction:row;flex-wrap:wrap}.acts2 .btn{flex:1}}
-
-/* toolbar */
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.srch{position:relative;flex:1 1 260px;max-width:420px}
-.srch input{width:100%;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--line),0 6px 16px -10px rgba(30,50,90,.25);padding:0 14px 0 40px;font-weight:600;font-size:15px;line-height:1;font-family:inherit;color:var(--ink)}
-.srch input::placeholder{color:var(--mute2);font-weight:500}
-.srch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mute2);fill:none;stroke-width:2}
-.seg{display:flex;gap:4px;padding:4px;border-radius:14px;overflow-x:auto;scrollbar-width:none;max-width:100%}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;height:36px;padding:0 13px;border-radius:10px;border:0;background:transparent;color:var(--mute);font-weight:600;font-size:13.5px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.seg button span{opacity:.55;margin-left:5px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.empty{display:none;padding:30px;text-align:center;color:var(--mute);font-weight:600}
-
-/* product grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:8px}}
-.pc{display:flex;flex-direction:column;padding:12px;border-radius:20px!important;cursor:pointer;transition:transform .35s var(--ease);view-transition-name:var(--vt)}
-.pc:hover{transform:translateY(-3px)}
-.pc .im{position:relative;height:132px;border-radius:14px;background:linear-gradient(180deg,#fff,#f1f4f8);overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(12,18,30,.05)}
-.pc .im img{max-height:112px;max-width:88%;object-fit:contain;transition:transform .5s var(--ease)}
-.pc:hover .im img{transform:scale(1.06)}
-.pc .im.ph{background:#07090c}
-.pc .im.ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
-.pc .im.crop img{max-height:none;max-width:84%;margin-bottom:-18%}
-.pc .im.bg{background-size:cover;background-position:center}
-.pc .im.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,9,12,.55))}
-.pc .k{font-size:11.5px;font-weight:700;color:var(--g);margin-top:10px;letter-spacing:.01em}
-.pc h3{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-top:2px}
-.pc p{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.45}
-.pc .ch{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.pc .ch span{font-size:11px;font-weight:600;padding:3px 7px;border-radius:7px;background:rgba(12,18,30,.045);color:#2a3140}
-.pc .ch span:first-child{background:rgba(153,255,0,.28);color:#244400}
-.pc .ask{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--blue);display:flex;align-items:center;gap:4px;background:none;border:0;font-family:inherit;cursor:pointer;padding-left:0}
-@media(max-width:560px){.pc{padding:8px;border-radius:16px!important}.pc .im{height:96px;border-radius:11px}.pc .im img{max-height:80px}.pc h3{font-size:13.5px}.pc p{display:none}.pc .ch span:nth-child(n+3){display:none}.pc .k{margin-top:7px;font-size:10.5px}}
-::view-transition-group(*){animation-duration:.4s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-
-/* record + cases */
-.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.rec div{padding:14px 16px;border-radius:18px!important}
-.rec b{display:block;font-size:clamp(26px,3.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.rec b.gr{color:var(--g2)}
-.rec span{display:block;color:var(--mute);margin-top:6px;font-size:12.5px;font-weight:600}
-.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
-@media(max-width:640px){.cases{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}.cases::-webkit-scrollbar{display:none}.cases>*{scroll-snap-align:start}}
-.cs{padding:16px 16px 14px;border-radius:20px!important;display:flex;flex-direction:column;overflow:hidden}
-.cs::after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;background:linear-gradient(90deg,var(--g2),rgba(79,166,42,0));border-radius:2px}
-.cs .sec{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--g)}
-.cs .sec span{font-size:11px;color:var(--mute);font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(12,18,30,.05)}
-.cs h3{font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.28;margin-top:7px}
-.cs .use{font-size:13px;color:var(--mute);margin-top:4px}
-.cs ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
-.cs li{font-size:12.5px;font-weight:600;color:#2a3140;padding-left:14px;position:relative}
-.cs li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--g2)}
-.cs .x{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:4px}
-.cs .x span{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:rgba(153,255,0,.28);color:#244400}
-.disc{color:var(--mute2);font-size:12px;margin-top:10px}
-.more{display:none;margin:12px auto 0}
-@media(min-width:641px){.cases.fold>.cs:nth-child(n+10){display:none}.more.on{display:flex}}
-
-/* why + flow */
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media(max-width:760px){.why{grid-template-columns:1fr 1fr;gap:8px}}
-.why .c{padding:16px;border-radius:18px!important}
-.why svg{width:28px;height:28px;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.why h3{font-size:15px;font-weight:800;letter-spacing:-.02em;margin-top:10px}
-.why p{color:var(--mute);font-size:13px;margin-top:3px;line-height:1.45}
-@media(max-width:560px){.why .c{padding:12px}.why p{font-size:12px}}
-.flow{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.flow::-webkit-scrollbar{display:none}
-.fs{flex:1 0 128px;padding:12px 14px;border-radius:16px!important}
-.fs i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--lime);font-weight:800;font-size:12px;line-height:1;font-family:inherit;font-style:normal}
-.fs b{display:block;margin-top:8px;font-size:14px}
-.fs span{display:block;color:var(--mute);font-size:12px}
-
-/* business card */
-.bc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(18px,3vw,36px);border-radius:28px!important}
-@media(max-width:900px){.bc{grid-template-columns:1fr}}
-.cw{perspective:1600px;padding:2%}
-.c3{position:relative;width:100%;aspect-ratio:90/50;transform-style:preserve-3d;container-type:inline-size;transition:transform 1.1s var(--ease);transform:rotateX(6deg) rotateY(-8deg)}
-.c3.auto{animation:turn 12s cubic-bezier(.6,0,.2,1) infinite}
-.c3.flip{transform:rotateX(6deg) rotateY(172deg)}
-@keyframes turn{0%,38%{transform:rotateX(6deg) rotateY(-8deg)}50%,88%{transform:rotateX(6deg) rotateY(172deg)}100%{transform:rotateX(6deg) rotateY(352deg)}}
-.fc{position:absolute;inset:0;border-radius:4.4cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5cqw 10cqw -3cqw rgba(20,40,80,.45),0 0 0 1px rgba(255,255,255,.4)}
-.fc.fr{background:radial-gradient(75% 95% at 0% 0%,rgba(153,255,0,.22),transparent 62%),radial-gradient(60% 80% at 100% 100%,rgba(64,180,255,.12),transparent 70%),linear-gradient(155deg,#1b1b1b,#080808 62%);padding:7.4cqw 7.8cqw;display:flex;flex-direction:column;color:#f8f8f6}
-.fc.fr::after,.fc.bk::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);transform:translateX(-60%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
-@keyframes sheen{0%,55%{transform:translateX(-60%)}85%,100%{transform:translateX(60%)}}
-.fc .lg{display:flex;align-items:center;gap:1.6cqw;--lh:5.2cqw}
-.fc .lg .ic{width:calc(var(--lh)*.937);height:var(--lh);background:url(img/logo_web.png) no-repeat 0 0/calc(var(--lh)*4.726) var(--lh)}
-.fc .lg .wm{width:calc(var(--lh)*3.573);height:var(--lh);background:url(img/logo_web.png) no-repeat calc(var(--lh)*-1.153) 0/calc(var(--lh)*4.726) var(--lh);filter:brightness(0) invert(1)}
-.fc .nm{margin-top:auto;font-size:7.8cqw;font-weight:800;letter-spacing:-.04em;line-height:1}
-.fc .nm small{font-size:.42em;font-weight:600;color:var(--lime);letter-spacing:-.01em;margin-left:2.2cqw}
-.fc .ti{font-size:3cqw;color:#a2a2a2;font-weight:500;margin-top:1.8cqw}
-.fc .ln{height:2px;width:10cqw;background:var(--lime);margin:3.4cqw 0 2.8cqw;box-shadow:0 0 12px var(--lime)}
-.fc .ct2{display:grid;grid-template-columns:auto 1fr;column-gap:2.6cqw;row-gap:.9cqw;font-size:2.6cqw;font-weight:500;color:#dcdcdc;font-variant-numeric:tabular-nums}
-.fc .ct2 i{font-style:normal;color:var(--lime);font-weight:700}
-.fc.bk{transform:rotateY(180deg);background:radial-gradient(70% 90% at 100% 0%,#c8ff6b,transparent 60%),var(--lime);color:#080808;display:grid;grid-template-columns:40cqw 1fr;align-items:center;gap:6cqw;padding:6.5cqw 7cqw}
-.qrb{aspect-ratio:1;background:#fff;border-radius:3.2cqw;padding:2.6cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.18)}
-.qrb svg,.qrbig svg{display:block;width:100%;height:100%}
-.fc.bk h4{font-size:6.4cqw;font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.fc.bk p{font-size:2.9cqw;font-weight:600;margin-top:2.6cqw;color:#1d2a00;line-height:1.45}
-.fc.bk .u{display:inline-block;margin-top:3.6cqw;font-size:2.4cqw;font-weight:700;background:#080808;color:var(--lime);padding:1.2cqw 2.2cqw;border-radius:1.6cqw}
-.bct h2{font-size:clamp(26px,3.6vw,44px)}
-.bct .sub{margin-top:10px}
-.bcr{display:flex;gap:16px;align-items:center;margin-top:16px}
-.qrbig{width:132px;flex:none;border-radius:18px;background:#fff;padding:9px;box-shadow:0 0 0 4px rgba(153,255,0,.45),var(--shadow)}
-.bcr .acts{display:flex;flex-direction:column;gap:8px}
-.hint{color:var(--mute2);font-size:12.5px;margin-top:12px}
-
-/* contact */
-.ct{border-radius:28px!important;padding:clamp(18px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px)}
-@media(max-width:900px){.ct{grid-template-columns:1fr}}
-.ct h2{font-size:clamp(26px,3.6vw,44px)}
-.dir{display:grid;gap:8px;margin-top:16px}
-@media(max-width:900px){.dir{grid-template-columns:1fr 1fr}}
-.dir a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s}
-.dir a:hover{transform:translateX(3px)}
-.dir svg{width:20px;height:20px;flex:none;stroke:var(--g2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dir b{display:block;font-size:13.5px}
-.dir span span{display:block;color:var(--mute);font-size:12px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form .full{grid-column:1/-1}
-@media(max-width:560px){form{grid-template-columns:1fr}}
-label{display:block;font-size:12.5px;font-weight:700;color:#2a3140}
-label input,label textarea,label select{display:block;margin-top:5px}
-label em{color:var(--g2);font-style:normal}
-input,textarea,select{width:100%;font-size:16px;font-weight:500;line-height:1.4;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.8);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:11px 12px}
-input:focus,textarea:focus,select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
-textarea{min-height:96px;resize:vertical}
-.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
-.pick button{height:34px;padding:0 11px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.7);color:#2a3140;font-weight:600;font-size:13px;line-height:1;font-family:inherit;cursor:pointer}
-.pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
-.send{display:flex;flex-wrap:wrap;gap:8px}
-.note{font-size:12px;color:var(--mute2)}
-.err{color:#d70015;font-size:13px;min-height:1em}
-.ok{color:var(--g);font-size:13px}
-
-/* vendor strip */
-.mq{overflow:hidden;padding-block:6px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-top:16px}
-.mq .row{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite}
-.mq span{font-size:clamp(17px,2vw,24px);font-weight:800;letter-spacing:-.02em;color:#b7bfcc;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-footer{padding-block:24px 44px;color:var(--mute);font-size:12.5px;line-height:1.75}
-footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px 32px;border-top:1px solid var(--line);padding-top:22px}
-footer b{color:var(--ink);font-weight:700}
-.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:none;height:48px;padding:0 18px;border-radius:999px;box-shadow:0 12px 30px -8px rgba(11,14,20,.5)}
-@media(max-width:860px){.fab{display:inline-flex}}
-
-@media(max-width:560px){#hero{padding-top:80px}.hero{gap:18px}.hero h1{font-size:36px}.hero .chips{display:none}.hero .acts{margin-top:16px}.frame{aspect-ratio:16/9;border-radius:18px}.hstat div{padding:10px 12px}.me .chips{display:none}.me .q{font-size:14px}.hd{margin-bottom:12px}}
-#pmore{display:none;margin:12px auto 0}#pmore.on{display:flex}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -262,6 +19,7 @@ footer b{color:var(--ink);font-weight:700}
 <nav class="glass" aria-label="주요 메뉴">
   <a class="logo" href="#hero" aria-label="XD NODE 처음으로"><span class="ic"></span><span class="wm"></span></a>
   <div class="lk"><a href="#james">김장원 프로</a><a href="#products">제품</a><a href="#work">구성 사례</a><a href="#why">진행 방식</a><a href="#card">명함</a></div>
+  <div class="lang" aria-label="언어 선택"><a href="./" aria-current="page" lang="ko">KO</a><a href="en/" lang="en" hreflang="en">EN</a></div>
   <a class="btn" href="#contact">문의하기</a>
 </nav>
 
@@ -279,7 +37,7 @@ footer b{color:var(--ink);font-weight:700}
       <div class="hstat">
         <div class="glass"><b data-n="749">749</b><span>작성한 견적서</span></div>
         <div class="glass"><b data-n="148">148</b><span>견적 거래처</span></div>
-        <div class="glass"><b>24/7</b><span>WhatsApp 응대</span></div>
+        <div class="glass"><b>당일</b><span>1안·2안 회신</span></div>
       </div>
     </div>
   </div>
@@ -296,8 +54,8 @@ footer b{color:var(--ink);font-weight:700}
         <div class="chips"><span>DGX Spark · GB10</span><span>GPU 서버 2–8 GPU</span><span>대학·연구소 입찰</span><span>한국어 · English</span></div>
       </div>
       <div class="acts2">
-        <a class="btn big lm" href="https://wa.me/821044700076" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-        <a class="btn big gh" href="james.vcf" download="James_XDNODE.vcf">연락처 저장</a>
+        <a class="btn big lm" href="tel:01058020805"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>010-5802-0805</a>
+        <a class="btn big gh" href="james.vcf" download="김장원_XDNODE.vcf">연락처 저장</a>
       </div>
     </div>
   </div>
@@ -307,18 +65,19 @@ footer b{color:var(--ink);font-weight:700}
   <div class="w">
     <div class="hd rv"><div><p class="eye"><i></i>Products</p><h2>취급 제품.</h2></div><p class="sub">개인 연구실의 한 대부터 기관 데이터센터까지. 카드를 누르면 그 제품으로 바로 문의합니다.</p></div>
     <div class="bar">
-      <label class="srch" aria-label="제품 검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="제품 검색 · 예) H200, 96GB, 8-GPU, Dell" autocomplete="off"></label>
+      <label class="srch" aria-label="제품 검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="제품 검색 · 예) H200, 96GB, 8× GPU, Dell" autocomplete="off"></label>
       <div class="seg glass" role="group" aria-label="제품 분류" id="tabs"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
     <button class="btn gh" type="button" id="pmore"></button><p class="empty" id="empty">찾는 제품이 없나요? 아래 문의로 남겨 주시면 구해 드립니다.</p>
+    <p class="pupd" id="pupd"></p>
     <div class="mq" aria-hidden="true"><div class="row" id="mq"></div></div>
   </div>
 </section>
 
 <section id="work" style="padding-top:0">
   <div class="w">
-    <div class="hd rv"><div><p class="eye"><i></i>Track Record</p><h2>실제 견적 구성.</h2></div><p class="sub">김장원 프로가 고객에게 보낸 견적서에서 골랐습니다. 업체명과 금액은 비공개입니다.</p></div>
+    <div class="hd rv"><div><p class="eye"><i></i>Track Record</p><h2>실제 견적 구성.</h2></div><p class="sub">김장원 프로가 실제로 제안한 구성에서 골랐습니다. 업종과 구성만 공개합니다.</p></div>
     <div class="rec">
       <div class="glass"><b data-n="749">749</b><span>작성한 견적서 (수정본 포함)</span></div>
       <div class="glass"><b data-n="148">148</b><span>견적을 보낸 거래처</span></div>
@@ -327,7 +86,7 @@ footer b{color:var(--ink);font-weight:700}
     <div class="bar"><div class="seg glass" role="group" aria-label="사례 분류" id="ctabs"></div></div>
     <div class="cases fold" id="cases"></div>
     <button class="btn gh more" type="button" id="more">사례 더 보기</button>
-    <p class="disc">견적서 기준 구성입니다. 고객사 이름·금액·내부 정보는 공개하지 않습니다.</p>
+    <p class="disc">고객사 이름과 거래 조건은 공개하지 않습니다.</p>
   </div>
 </section>
 
@@ -348,7 +107,7 @@ footer b{color:var(--ink);font-weight:700}
           <div class="nm">김장원 프로<small>James Kim</small></div>
           <div class="ti">AI Hardware &amp; Infra Sales · (주)엑스디노드 AI사업부</div>
           <div class="ln"></div>
-          <div class="ct2"><i>M</i><span>+82 10-4470-0076</span><i>E</i><span>owwon@xdnode.co.kr</span><i>W</i><span>xdnode.co.kr</span></div>
+          <div class="ct2"><i>M</i><span>010-5802-0805</span><i>T</i><span>02-6671-9000</span><i>E</i><span>owwon@xdnode.co.kr</span></div>
         </div>
         <div class="fc bk">
           <div class="qrb" data-qr></div>
@@ -361,7 +120,7 @@ footer b{color:var(--ink);font-weight:700}
         <p class="sub">QR을 찍으면 이 페이지가 열립니다. 미팅 자리에서는 이 QR을 그대로 보여 주세요.</p>
         <div class="bcr">
           <div class="qrbig" data-qr></div>
-          <div class="acts"><a class="btn lm" href="james.vcf" download="James_XDNODE.vcf">연락처 저장</a><button class="btn gh" type="button" id="flip">앞뒤 돌려 보기</button></div>
+          <div class="acts"><a class="btn lm" href="james.vcf" download="김장원_XDNODE.vcf">연락처 저장</a><button class="btn gh" type="button" id="flip">앞뒤 돌려 보기</button></div>
         </div>
       </div>
     </div>
@@ -376,9 +135,9 @@ footer b{color:var(--ink);font-weight:700}
         <h2>필요한 것만,<br><span class="grad">정확하게.</span></h2>
         <p class="sub" style="margin-top:10px">용도와 예산만 남겨 주세요. 1안·2안 구성과 견적서로 답드립니다.</p>
         <div class="dir">
-          <a href="https://wa.me/821044700076" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span><b>WhatsApp</b><span>24시간 응대</span></span></a>
+          <a href="tel:01058020805"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>휴대폰</b><span>010-5802-0805</span></span></a>
           <a href="mailto:owwon@xdnode.co.kr"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><b>메일</b><span>owwon@xdnode.co.kr</span></span></a>
-          <a href="tel:+821044700076"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>휴대폰</b><span>010-4470-0076</span></span></a>
+          <a href="tel:0266719000"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span><b>대표전화</b><span>02-6671-9000</span></span></a>
           <a href="https://www.xdnode.co.kr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>회사</b><span>xdnode.co.kr</span></span></a>
         </div>
       </div>
@@ -390,12 +149,12 @@ footer b{color:var(--ink);font-weight:700}
         <div class="full"><label>관심 제품</label><div class="pick" id="pick"></div></div>
         <label class="full">용도 · 요청 내용 <em>*</em><textarea id="f-msg" placeholder="예) LLM 파인튜닝용 GPU 서버, 4장 구성, 연말 예산 집행 일정"></textarea></label>
         <div class="full send">
-          <a class="btn big lm" id="s-wa" href="https://wa.me/821044700076" target="_blank" rel="noopener">WhatsApp으로 보내기</a>
+          <a class="btn big lm" id="s-send" href="sms:01058020805">문자로 보내기</a>
           <a class="btn big gh" id="s-mail" href="mailto:owwon@xdnode.co.kr">메일로 보내기</a>
           <button class="btn big gh" type="button" id="s-copy">내용 복사</button>
         </div>
         <p class="full err" id="err" role="alert"></p>
-        <p class="full note">보내기를 누르면 WhatsApp이나 메일 앱이 열리고 작성한 내용이 채워집니다. 마지막 전송은 그 앱에서 해 주세요.</p>
+        <p class="full note">보내기를 누르면 문자나 메일 앱이 열리고 작성한 내용이 채워집니다. 마지막 전송은 그 앱에서 해 주세요.</p>
       </form>
     </div>
   </div>
@@ -403,166 +162,13 @@ footer b{color:var(--ink);font-weight:700}
 
 <footer><div class="w">
   <div><b>(주)엑스디노드 XD NODE</b><br>서울특별시 성동구 아차산로17길 49, 생각공장데시앙플렉스 1221~1224호<br>대표전화 02-6671-9000 · 사업자등록번호 393-86-02729</div>
-  <div><b>담당 김장원 프로 (James)</b><br>WhatsApp +82 10-4470-0076 · owwon@xdnode.co.kr</div>
+  <div><b>담당 김장원 프로 (James)</b><br>휴대폰 010-5802-0805 · owwon@xdnode.co.kr<br><a href="en/" lang="en">English page →</a></div>
   <div>제품명과 로고는 각 제조사의 상표입니다. 사양은 제조사 공개 자료 기준이며 구성에 따라 달라집니다.</div>
 </div></footer>
 
 <a class="btn lm fab" href="#contact">문의하기</a>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script>
-{
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rm=matchMedia('(prefers-reduced-motion: reduce)');
-const $=id=>document.getElementById(id);
-const vt=f=>{if(document.startViewTransition&&!rm.matches)document.startViewTransition(f);else f()};
-
-/* products */
-const CATS=[['all','전체'],['dgx','DGX · AI 플랫폼'],['srv','GPU 서버'],['ws','워크스테이션'],['gpu','GPU'],['part','네트워크 · 부품']];
-const P=[
- {c:'dgx',k:'Personal AI Supercomputer',n:'NVIDIA DGX Spark',d:'책상 위에서 대형 모델을 돌리는 GB10 시스템.',img:'img/spark_solo.jpg',ch:['GB10 Superchip','128GB 통합 메모리','1 PFLOP FP4']},
- {c:'dgx',ph:1,k:'DGX Platform',n:'NVIDIA DGX B300',d:'기관 단위 생성형 AI 플랫폼. 공급·설치·지원까지.',img:'img/b300_solo.jpg',ch:['8× Blackwell Ultra','144 PFLOPS FP4','AI Enterprise']},
- {c:'dgx',k:'ASUS · GB10',n:'ASUS Ascent GX10',d:'DGX Spark와 같은 GB10 플랫폼의 ASUS 모델.',img:'img/d_gx10.png',ch:['GB10 Superchip','128GB 통합 메모리','ConnectX-7 200G']},
- {c:'dgx',ph:1,k:'MSI · GB10',n:'MSI EdgeXpert',d:'GB10 기반 MSI 데스크톱 AI 시스템.',img:'img/d_edgexpert.jpg',ch:['GB10 Superchip','128GB 통합 메모리','1 PFLOP FP4']},
- {c:'dgx',k:'NVIDIA · Edge AI',n:'Jetson AGX Thor 개발자 키트',d:'로봇·자율주행용 Blackwell 엣지 AI 컴퓨터.',img:'img/d_thor.png',ch:['Blackwell GPU','128GB 메모리','피지컬 AI']},
- {c:'dgx',k:'AI Appliance',n:'H3C LinSeer MegaCube',d:'설치하자마자 쓰는 올인원 온프레미스 AI.',img:'img/megacube_solo.png',ch:['On-prem LLM','All-in-One','즉시 가동']},
- {c:'srv',k:'GIGABYTE · GPU Server',n:'GIGABYTE G494-SB0-AAP2',d:'4U 8-GPU 듀얼 소켓 스케일업 노드.',img:'img/gb_g494.webp',crop:1,ch:['8× PCIe Gen5 GPU','2× Intel Xeon 6','4-way NVLink']},
- {c:'srv',k:'GIGABYTE · GPU Server',n:'GIGABYTE G294-S41-AAP2',d:'2U 4-GPU 듀얼 소켓 스케일아웃 노드.',img:'img/gb_g294.webp',crop:1,ch:['4× Dual-slot GPU','2× Intel Xeon 6','2U 고밀도']},
- {c:'srv',k:'MSI · GPU Server',n:'MSI CG480-S6053',d:'4U 8-GPU NVIDIA MGX 플랫폼, PCIe 스위치.',img:'img/msi_cg480_s6053.png',ch:['8× H200 NVL / RTX PRO 6000','2× AMD EPYC 9005','PCIe 5.0 Switch']},
- {c:'srv',k:'MSI · GPU Server',n:'MSI CG480-S5063',d:'4U 8-GPU NVIDIA MGX, Intel Xeon 6 기반.',img:'img/msi_cg480_s5063.png',ch:['8× Double-width GPU','2× Intel Xeon 6','20× E1.S NVMe']},
- {c:'srv',k:'MSI · GPU Server',n:'MSI CG481-S6053',d:'4U 8-GPU, 400G 네트워킹 내장.',img:'img/msi_cg481.png',ch:['8× Double-width GPU','8× 400G QSFP','2× AMD EPYC 9005']},
- {c:'srv',k:'MSI · GPU Server',n:'MSI CG290-S3063',d:'2U 4-GPU NVIDIA MGX 싱글 소켓. 추론·엣지용.',img:'img/msi_cg290.png',ch:['최대 4× H200 NVL','1× Intel Xeon 6','추론 · 엣지']},
- {c:'srv',k:'Advantech · GPU Server',n:'Advantech HPC-7485',d:'4U 보드+섀시 빌드. ASMB-817 / 831 / 977.',img:'img/adv_hpc7485.png',ch:['최대 4 GPU','Xeon · EPYC','조립 · 검증']},
- {c:'srv',k:'Dell · HGX Server',n:'Dell PowerEdge XE9780',d:'NVIDIA HGX B300 8-GPU 공랭 AI 서버.',img:'img/s_dell_xe9780.jpg',ch:['HGX B300 8-GPU','공랭 AI 팩토리','Dell 지원']},
- {c:'srv',bg:'img/server_hero.jpg',k:'Supermicro · HPE · GIGABYTE',n:'그 밖의 서버 플랫폼',d:'같은 GPU 구성을 다른 제조사로도 견적합니다.',ch:['Supermicro HGX B300','HPE DL380a · DL360 Gen12','GIGABYTE G494-ZB4']},
- {c:'srv',bg:'img/server_hero.jpg',k:'Advantech · GPU Server',n:'Advantech SKY 시리즈',d:'산업 현장·비전 AI·엣지 연계용 MGX GPU 서버.',ch:['SKY-622G4 2U 4GPU','SKY-641E3 4U','SKY-642E3 4U 8GPU']},
- {c:'ws',bg:'img/ws_hero.jpg',k:'GPU Workstation',n:'맞춤 GPU 워크스테이션',d:'AI 개발·PoC·렌더링·시뮬레이션용 데스크사이드 시스템.',ch:['1–4 GPU','AI 개발 · PoC','렌더링 · 시뮬레이션']},
- {c:'ws',k:'Dell · Workstation',n:'Dell Pro Precision 9 T6',d:'멀티 GPU AI 개발용 타워. Dell 기업 지원.',img:'img/dell_t6.png',ch:['Multi-GPU Tower','RTX PRO Blackwell','Dell 지원']},
- {c:'gpu',k:'Workstation GPU',n:'RTX PRO 6000 Blackwell',d:'Workstation Edition. 단일 GPU 최고 성능.',img:'img/rtxpro6000_ws.png',ch:['96GB GDDR7 ECC','24,064 CUDA','600W']},
- {c:'gpu',k:'Workstation GPU',n:'RTX PRO 6000 Max-Q',d:'300W 블로어 설계, 멀티 GPU 워크스테이션용.',img:'img/rtxpro6000_maxq.png',ch:['96GB GDDR7 ECC','300W','Multi-GPU']},
- {c:'gpu',k:'Data Center GPU',n:'RTX PRO 6000 Server',d:'패시브 쿨링, 2–8 GPU 서버용.',img:'img/rtxpro6000_server.png',ch:['96GB GDDR7 ECC','24,064 CUDA','2–8 GPU 서버']},
- {c:'gpu',ph:1,k:'Data Center GPU',n:'NVIDIA H200 NVL',d:'Hopper. LLM 학습·고처리량 추론. NVLink 브리지로 2·4장 묶음.',img:'img/g_h200.jpg',ch:['141GB HBM3e','4.8 TB/s','NVLink 브리지']},
- {c:'gpu',ph:1,k:'Workstation GPU',n:'RTX PRO 5000 Blackwell',d:'6000 바로 아래, 대용량 메모리 실속형.',img:'img/g_pro5000.jpg',ch:['72GB GDDR7 ECC','14,080 CUDA','2,064 AI TOPS']},
- {c:'gpu',ph:1,k:'Workstation GPU',n:'RTX PRO 4500 Blackwell',d:'설계·렌더링 주력 중급 프로 GPU.',img:'img/g_pro4500.jpg',ch:['32GB GDDR7 ECC','10,496 CUDA','1,617 AI TOPS']},
- {c:'gpu',ph:1,k:'Workstation GPU',n:'RTX PRO 4000 Blackwell',d:'1슬롯 145W. 소형·고밀도 워크스테이션용.',img:'img/g_pro4000.jpg',ch:['24GB GDDR7 ECC','8,960 CUDA','1-slot']},
- {c:'gpu',ph:1,k:'GeForce',n:'GeForce RTX 5090',d:'개발·시뮬레이션 워크스테이션의 가성비 선택.',img:'img/g_rtx5090.jpg',ch:['32GB GDDR7','21,760 CUDA','3,352 AI TOPS']},
- {c:'gpu',ph:1,k:'GeForce',n:'GeForce RTX 5080',d:'4K 크리에이터·AI 개발 입문용.',img:'img/g_rtx5080.jpg',ch:['16GB GDDR7','10,752 CUDA','1,801 AI TOPS']},
- {c:'part',k:'Networking',n:'200G QSFP56 DAC',d:'DGX Spark·GX10 2대 직결, 서버 간 200GbE 연결.',img:'img/p_dac200.png',ch:['200GbE','QSFP56 패시브','1m']},
- {c:'part',k:'Memory',n:'DDR5-6400 ECC RDIMM 64GB',d:'Xeon 6 서버용. 서버 QVL 품번으로 맞춥니다.',img:'img/p_ddr5.png',ch:['64GB 2Rx4','6400 MT/s','Samsung · Micron']},
- {c:'part',k:'Storage',n:'Samsung 9100 PRO 8TB',d:'워크스테이션 데이터셋용 PCIe 5.0 NVMe.',img:'img/p_ssd9100.png',ch:['PCIe 5.0 x4','14,800 MB/s','M.2 2280']},
- {c:'part',ph:1,k:'Storage',n:'Samsung PM9A3 U.2',d:'GPU 서버용 데이터센터 NVMe.',img:'img/p_pm9a3.jpg',ch:['3.84TB U.2','PCIe 4.0','1 DWPD']}
-];
-const norm=s=>s.toLowerCase().replace(/[\s\-·×,]/g,'');
-P.forEach(p=>p.s=norm([p.n,p.k,p.d,...p.ch,CATS.find(c=>c[0]===p.c)[1]].join(' ')));
-let cat='all',qv='',pall=false;const mob=matchMedia('(max-width:640px)');
-const tabs=$('tabs'),grid=$('grid');
-tabs.innerHTML=CATS.map(([id,t])=>`<button type="button" data-c="${id}" aria-pressed="${id==='all'}">${t}<span>${id==='all'?P.length:P.filter(p=>p.c===id).length}</span></button>`).join('');
-const card=(p,i)=>{const im=p.bg?`<div class="im bg" style="background-image:url(${p.bg})"></div>`:`<div class="im ${p.ph?'ph':''} ${p.crop?'crop':''}"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div>`;
- return `<article class="pc glass glow" style="--vt:pc${i}" tabindex="0" data-name="${esc(p.n)}">${im}<p class="k">${esc(p.k)}</p><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="ch">${p.ch.map(x=>`<span>${esc(x)}</span>`).join('')}</div><button class="ask" type="button">문의하기 →</button></article>`};
-const render=()=>{const t=norm(qv);const L=P.map((p,i)=>[p,i]).filter(([p])=>(cat==='all'||p.c===cat)&&(!t||p.s.includes(t)));const fold=mob.matches&&!pall&&cat==='all'&&!t&&L.length>8;grid.innerHTML=(fold?L.slice(0,8):L).map(([p,i])=>card(p,i)).join('');$('pmore').classList.toggle('on',fold);$('pmore').textContent=`제품 ${L.length-8}개 더 보기`;$('empty').style.display=L.length?'none':'block'};
-render();$('pmore').addEventListener('click',()=>{pall=true;render()});mob.addEventListener('change',render);
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===cat)return;cat=b.dataset.c;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));vt(render)});
-let qt;$('q').addEventListener('input',e=>{qv=e.target.value;clearTimeout(qt);qt=setTimeout(render,90)});
-const V=['NVIDIA','MSI','GIGABYTE','Advantech','Dell','ASUS','Supermicro','HPE','ASRock Rack','H3C'];
-const vs=V.map(v=>`<span>${v}</span>`).join('');$('mq').innerHTML=vs+vs;
-
-/* glow follow */
-document.addEventListener('pointermove',e=>{const el=e.target.closest('.glow');if(!el)return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
-
-/* cases: 실제 견적 구성, 업체명·금액 비공개 */
-const CC=[['all','전체'],['srv','GPU 서버'],['dgx','DGX · 엣지'],['ws','워크스테이션'],['gpu','GPU 단품'],['net','네트워크']];
-const C=[
- ['srv','항공 연구원','AI 학습용 8-GPU 서버','대형 모델 학습·시뮬레이션',['GIGABYTE G494-SB0-AAP2 4U','Intel Xeon 6530P','RTX PRO 6000 Server Edition ×8'],['QVL 검증','8-GPU']],
- ['srv','핀테크 기업','추론 서버 5가지 구성 비교','사내 LLM 추론 인프라 도입',['1안 커스텀 3대 세트 · RTX PRO 6000 Max-Q ×24','2안 Dell XE9780 · HGX B300 8-GPU','3안·4안 커스텀 1대 · RTX PRO 6000 ×8','5안 GIGABYTE G494 · H200 NVL ×8'],['5안 비교','도입 시기별 안']],
- ['dgx','금융 IT 기관','DGX Spark 14대 클러스터','본부별 AI 개발 환경',['NVIDIA DGX Spark ×14 (본부별 8·4·2)','200G 네트워크 스위치·케이블','잠금형 방음 랙 · 현장 설치'],['설치 포함','추가 4대 증설']],
- ['dgx','공공 AI 사업','DGX B300 11대 · 2안','공공 AI 인프라 사업 규격 대응',['1안 NVIDIA DGX B300 ×11','2안 Supermicro HGX B300 ×11','NVIDIA AI Enterprise 3년'],['사업 규격','2안 병행']],
- ['srv','AI 스타트업','H200 NVLink 4-GPU 서버','기존 제조사 견적 대체',['GIGABYTE G494-SB0-AAP2','H200 NVL 141GB ×4','NVLink 브리지 구성'],['대체 제안','NVLink']],
- ['srv','AI 연구 기업','H200 서버 2안','학습·추론 혼합 워크로드',['MSI CG480-S5063','1안 H200 NVL ×2','2안 H200 NVL ×1 + RTX PRO 6000 Server ×1'],['2안 비교','품목별 단가표']],
- ['srv','AI 솔루션 기업','4-GPU 서버 · 즉시 출고 vs 요청 사양','납기와 사양 사이 선택',['1안 G494-SB1 · Xeon 6 · 즉시 출고','2안 G494-ZB4 · EPYC 9354 · 요청 사양','RTX PRO 6000 Server ×4'],['즉시 출고','2안 비교']],
- ['srv','국립대 연구실','수의계약 GPU 서버','연구실 공용 연산 서버',['Advantech HPC-7485-20RX','DDR5 64GB ×4 · RTX PRO 6000 Max-Q','쿨러 · 레일킷 · 케이블 일체'],['수의계약','조립 납품']],
- ['srv','사립대 전산팀','교육용 GPU 서버','실습·연구 공용',['GIGABYTE G494-SB0-AAP2','RTX PRO 6000 Server ×2','8장까지 증설 여유'],['증설 고려']],
- ['srv','사립대 연구실','GPU 서버 구매 입찰','입찰 공고 규격 대응',['입찰 규격 GPU 서버','입찰 금액 기준 견적서','제출 서류 일정 관리'],['입찰']],
- ['srv','영상 관제 기업','1U 관제 서버 2대','드론·영상 관제 운영',['HPE ProLiant DL360 Gen12','2 CPU 구성','1U ×2'],['HPE']],
- ['ws','외국계 AI 스타트업','RTX 5090 워크스테이션 2대','한국 법인 AI 개발 환경',['RTX 5090 · T9000 섀시 · 2000W ×2','DDR5 64GB ×4 · 100G NIC','Samsung 9100 PRO 8TB ×4, 이후 ×8 증설'],['영문 소통','고속 스토리지','증설']],
- ['ws','자동차 부품 R&D','시뮬레이션 WS + 엣지 AI','CarMaker 차량 시뮬레이션',['RTX 5090 워크스테이션','128GB · 4TB','NVIDIA Jetson AGX Thor 개발자 키트'],['시뮬레이션 기준','엣지 AI 함께']],
- ['ws','소재 기업 설비팀','AI 워크스테이션 3대','설비 데이터 분석',['AI 워크스테이션 ×3','Windows · Office · Visual Studio','협력사 경유 납품'],['SW 설치']],
- ['ws','바이오 연구소','GPU 워크스테이션 업그레이드','연구 데이터 분석',['RTX 5090 워크스테이션','업그레이드 부품 포함','Ubuntu 설치 후 납품'],['OS 설치']],
- ['ws','AI 소프트웨어 기업','WS 1대 + 서버 1대','개발과 서비스 분리',['RTX PRO 6000 Workstation ×1','RTX PRO 6000 Server ×1','같은 GPU로 개발·운영 통일'],['WS + 서버']],
- ['ws','IT 서비스 기업','개발용 워크스테이션 4안','예산별 구성 비교',['Intel Core Ultra 9 285K · Z890','64~128GB · 8TB','RTX 5060 Ti / 5070'],['4안 비교']],
- ['dgx','모빌리티 테크랩','미니 AI PC + 10G 네트워크','현장 엣지 테스트',['MSI Cubi Z AI (Ryzen 5 8645HS)','10GbE 스위치','소형 랩 구성'],['엣지']],
- ['dgx','클라우드 서비스','DGX Spark + 400G 케이블','클라우드 사내 검증',['NVIDIA DGX Spark','400G QSFP112 DAC 0.5m ×4','파트너사 경유 납품'],['파트너 협업']],
- ['dgx','운영기술 연구소','AI 연산 장비 + 연결 케이블','현장 AI 연산 테스트',['GB10 데스크톱 AI 시스템','200G 연결 케이블','제품 사양 문구 맞춤 견적'],['맞춤 문구']],
- ['gpu','대학 사업단','RTX PRO 6000 Max-Q','교육 사업 장비',['RTX PRO 6000 Blackwell Max-Q ×1','96GB GDDR7 ECC'],['사업비 집행']],
- ['gpu','국립대 산학협력단','RTX PRO 4000 Blackwell','계약 금액 맞춤',['RTX PRO 4000 Blackwell 24GB','계약용 견적서·주소 변경 대응'],['계약']],
- ['gpu','대학원 연구실','RTX 6000 Ada 48GB','영상 연구',['RTX 6000 Ada 48GB ×1','단가 최신화 재견적'],['재견적']],
- ['gpu','국립대 연구실','GPU 업그레이드','기존 서버 GPU 교체',['RTX 4000 Ada 20GB ×2','파트너사 경유 공급'],['업그레이드']],
- ['net','대학 연구실','25G 연구실 네트워크 3안','서버·스토리지 연결',['1안 Ubiquiti USW-Pro-XG-Aggregation','2안 Ubiquiti ECS-Aggregation','3안 MikroTik CRS518'],['3안 비교']],
- ['net','공공기관 프로젝트','DGX Spark 2대 직결','2대 클러스터 연결',['QSFP 케이블','DGX Spark 2대 직결 구성'],['소량 즉시']]
-];
-let ccat='all';
-const ctabs=$('ctabs'),cases=$('cases');
-ctabs.innerHTML=CC.map(([id,t])=>`<button type="button" data-c="${id}" aria-pressed="${id==='all'}">${t}<span>${id==='all'?C.length:C.filter(c=>c[0]===id).length}</span></button>`).join('');
-const crender=()=>{const L=C.filter(c=>ccat==='all'||c[0]===ccat);cases.innerHTML=L.map(c=>`<article class="cs glass glow"><div class="sec">${esc(c[1])}<span>${esc(CC.find(x=>x[0]===c[0])[1])}</span></div><h3>${esc(c[2])}</h3><p class="use">${esc(c[3])}</p><ul>${c[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="x">${c[5].map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('');
- $('more').classList.toggle('on',cases.classList.contains('fold')&&L.length>9)};
-crender();
-ctabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===ccat)return;ccat=b.dataset.c;ctabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));crender()});
-$('more').addEventListener('click',()=>{cases.classList.remove('fold');$('more').classList.remove('on')});
-
-/* why + flow */
-const I={
- qvl:'<svg viewBox="0 0 44 44"><rect x="7" y="9" width="30" height="26" rx="5"/><path d="M14 22l5 5 11-11"/></svg>',
- ab:'<svg viewBox="0 0 44 44"><rect x="6" y="10" width="14" height="24" rx="4"/><rect x="24" y="10" width="14" height="24" rx="4"/><path d="M10 18h6M28 18h6M10 24h6M28 24h6"/></svg>',
- test:'<svg viewBox="0 0 44 44"><path d="M8 30l8-9 6 5 14-15"/><path d="M28 11h8v8"/><path d="M8 36h28"/></svg>',
- bid:'<svg viewBox="0 0 44 44"><path d="M12 6h14l8 8v24H12z"/><path d="M26 6v8h8M17 22h12M17 28h12"/></svg>',
- eus:'<svg viewBox="0 0 44 44"><path d="M22 6l13 5v10c0 8-6 14-13 17C15 35 9 29 9 21V11z"/><path d="M16 22l4 4 8-8"/></svg>',
- one:'<svg viewBox="0 0 44 44"><circle cx="22" cy="16" r="6"/><path d="M10 36c2-7 7-10 12-10s10 3 12 10"/></svg>'};
-const W=[['qvl','사기 전에 호환부터','서버·GPU·메모리 조합을 제조사 QVL로 먼저 확인합니다.'],['ab','예산에 맞춘 1안·2안','같은 예산으로 갈 수 있는 구성을 나란히 비교합니다.'],['test','조립·테스트 후 납품','기술팀 검수를 마친 장비만 현장에 들어갑니다.'],['bid','입찰·공공 구매 대응','대학·연구소·공공기관 서류와 예산 일정에 맞춥니다.'],['eus','수출통제 서류까지','고성능 GPU에 필요한 최종 사용자 확인서를 함께 준비합니다.'],['one','납품 후에도 같은 창구','보증·RMA·증설 문의를 처음 담당자가 받습니다.']];
-$('whyg').innerHTML=W.map(w=>`<div class="c glass glow">${I[w[0]]}<h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
-const F=[['문의','용도·예산·일정'],['구성 제안','1안·2안 비교'],['견적서','PDF·엑셀'],['발주','계약·서류'],['조립·테스트','기술팀 검수'],['납품·설치','현장 세팅'],['사후 지원','보증·증설']];
-$('flowg').innerHTML=F.map((f,i)=>`<div class="fs glass"><i>${i+1}</i><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-
-/* count up */
-const cnt=el=>{const n=+el.dataset.n;if(rm.matches)return;const t0=performance.now(),d=1300;const st=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-(1-k)**4)).toLocaleString('ko-KR');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io.unobserve(e.target)}}),{threshold:.6});
-document.querySelectorAll('b[data-n]').forEach(el=>io.observe(el));
-
-/* QR 명함 */
-const SITE='https://w2g7kyf8rt-a11y.github.io/james/';
-document.querySelectorAll('[data-url-short]').forEach(e=>e.textContent=SITE.replace(/^https:\/\//,'').replace(/\/$/,''));
-const qrSvg=(text,fg,eye)=>{if(typeof qrcode!=='function')return '';const q=qrcode(0,'H');q.addData(text);q.make();const n=q.getModuleCount(),m=2,S=n+m*2;
- const inEye=(r,c)=>(r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7);let d='';
- for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(!q.isDark(r,c)||inEye(r,c))continue;if(Math.abs(r-n/2+.5)<n*.13&&Math.abs(c-n/2+.5)<n*.13)continue;d+=`<circle cx="${c+m+.5}" cy="${r+m+.5}" r=".48"/>`}
- const eyeAt=(x,y)=>`<rect x="${x+.5}" y="${y+.5}" width="6" height="6" rx="1.9" fill="none" stroke="${eye}" stroke-width="1"/><rect x="${x+2}" y="${y+2}" width="3" height="3" rx=".9" fill="${eye}"/>`;
- const lg=n*.2,lx=(S-lg)/2;
- return `<svg viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사이트 주소 QR 코드"><g fill="${fg}">${d}</g>${eyeAt(m,m)}${eyeAt(m+n-7,m)}${eyeAt(m,m+n-7)}<rect x="${lx-.6}" y="${lx-.6}" width="${lg+1.2}" height="${lg+1.2}" rx="1.6" fill="#080808"/><image href="img/logo_mark.png" x="${lx+lg*.16}" y="${lx+lg*.12}" width="${lg*.68}" height="${lg*.76}"/></svg>`};
-document.querySelectorAll('[data-qr]').forEach(el=>el.innerHTML=qrSvg(SITE,'#080808','#2f6b00'));
-const c3=$('c3');$('flip').addEventListener('click',()=>{c3.classList.remove('auto');c3.classList.toggle('flip')});
-
-/* contact form */
-const PICK=['DGX Spark','DGX B300','GPU 서버','워크스테이션','RTX PRO 6000','H200','RTX 5090','네트워크 · 부품','기타'];
-const pick=$('pick');pick.innerHTML=PICK.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
-const sel=new Set();
-const compose=()=>{const L=[`[XD NODE 문의] 김장원 프로님께`,`이름: ${$('f-name').value.trim()}`];
- if($('f-org').value.trim())L.push(`소속: ${$('f-org').value.trim()}`);
- L.push(`연락처: ${$('f-reach').value.trim()}`);
- if(sel.size)L.push(`관심 제품: ${[...sel].join(', ')}`);
- if($('f-budget').value)L.push(`예산: ${$('f-budget').value}`);
- L.push(`내용: ${$('f-msg').value.trim()}`);return L.join('\n')};
-const sync=()=>{const t=compose();$('s-wa').href='https://wa.me/821044700076?text='+encodeURIComponent(t);
- $('s-mail').href='mailto:owwon@xdnode.co.kr?subject='+encodeURIComponent('[XD NODE 문의] '+($('f-org').value.trim()||$('f-name').value.trim()||'GPU 인프라'))+'&body='+encodeURIComponent(t)};
-const valid=()=>{const miss=[];if(!$('f-name').value.trim())miss.push('이름');if(!$('f-reach').value.trim())miss.push('연락처');if(!$('f-msg').value.trim())miss.push('요청 내용');
- $('err').className='full err';$('err').textContent=miss.length?`${miss.join(', ')}을(를) 적어 주세요.`:'';return !miss.length};
-pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;sel.has(t)?sel.delete(t):sel.add(t);b.setAttribute('aria-pressed',sel.has(t));sync()});
-$('fm').addEventListener('input',sync);$('fm').addEventListener('change',sync);$('fm').addEventListener('submit',e=>e.preventDefault());
-['s-wa','s-mail'].forEach(id=>$(id).addEventListener('click',e=>{sync();if(!valid())e.preventDefault()}));
-$('s-copy').addEventListener('click',async()=>{if(!valid())return;try{await navigator.clipboard.writeText(compose());$('err').className='full ok';$('err').textContent='복사했습니다. WhatsApp이나 메일에 붙여 넣어 보내 주세요.'}catch(_){$('err').textContent='복사가 막혀 있습니다. 내용을 직접 선택해 복사해 주세요.'}});
-const ask=n=>{const ta=$('f-msg');if(!ta.value.includes(n))ta.value=(ta.value?ta.value+'\n':'')+`${n} 구성·견적 문의드립니다.`;
- const m=PICK.find(t=>n.includes(t));if(m){sel.add(m);pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.textContent)))}
- sync();$('contact').scrollIntoView({behavior:rm.matches?'auto':'smooth'});setTimeout(()=>$('f-name').focus({preventScroll:true}),700)};
-grid.addEventListener('click',e=>{const c=e.target.closest('.pc');if(c)ask(c.dataset.name)});
-grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.pc');if(c)ask(c.dataset.name)}});
-sync();
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>

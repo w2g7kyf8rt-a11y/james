@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kim;James;;;
+FN:James Kim
+ORG:XD NODE Co.\, Ltd.;AI Business Division
+TITLE:AI Hardware & Infra Sales
+TEL;TYPE=CELL:+82-10-4470-0076
+TEL;TYPE=WORK:+82-2-6671-9000
+EMAIL;TYPE=WORK:owwon@xdnode.co.kr
+URL:https://w2g7kyf8rt-a11y.github.io/james/en/
+ADR;TYPE=WORK:;;Rm 1221-1224\, 49 Achasan-ro 17-gil;Seongdong-gu;Seoul;;Republic of Korea
+NOTE:GPU servers · Workstations · NVIDIA DGX · WhatsApp +82 10-4470-0076
+END:VCARD
