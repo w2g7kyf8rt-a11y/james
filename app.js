@@ -134,7 +134,7 @@ $('whyg').innerHTML=T.why.map(w=>`<div class="c glass glow">${I[w[0]]}<h3>${esc(
 $('flowg').innerHTML=T.flow.map((f,i)=>`<div class="fs glass"><i>${i+1}</i><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
 
 /* count up */
-const cnt=el=>{const n=+el.dataset.n;if(rm.matches)return;const t0=performance.now(),d=1300;const st=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-(1-k)**4)).toLocaleString('en-US');if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const cnt=el=>{const n=+el.dataset.n,dc=+(el.dataset.d||0),pf=el.dataset.p||"",sf=el.dataset.s||"";if(rm.matches)return;const t0=performance.now(),d=1300;const st=t=>{const k=Math.min(1,(t-t0)/d);el.textContent=pf+(n*(1-(1-k)**4)).toLocaleString("en-US",{minimumFractionDigits:dc,maximumFractionDigits:dc})+sf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cnt(e.target);io.unobserve(e.target)}}),{threshold:.6});
 document.querySelectorAll('b[data-n]').forEach(el=>io.observe(el));
 
